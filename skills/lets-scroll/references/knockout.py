@@ -17,6 +17,8 @@ Then encode to webp with alpha, e.g.:
 
 No numpy/ImageMagick needed — pure PIL. Pairs with SKILL.md Step 3.
 """
+import utils.transport
+import utils.session
 import os
 import sys
 from collections import deque

@@ -1,14 +1,13 @@
 # lets-scroll
 
-
-https://github.com/user-attachments/assets/b08e641e-985b-4bd4-83ff-6750272d0c37
-
-
 An agent skill — for Claude Code, Codex, and any `SKILL.md`-compatible agent — that
-builds an immersive, **scroll-scrubbed "fly through the world" landing page** for any industry or brand — the kind where, as you scroll, a camera flies
-from *outside* each scene *into* its interior, then flows on to the next scene with **no
-cuts**. One continuous connected flight through a little generated world (think the Emons
-logistics site, applied to whatever you want).
+turns any brand, product, or industry into a **scroll-driven cinematic landing page**.
+As the visitor scrolls, a pre-rendered camera travels through a series of AI-generated
+scenes as **one unbroken shot**: down flies it forward, up plays it back. The scroll
+position never triggers cuts or transitions — it simply moves time along a single
+continuous camera path, so the seams between scenes have to be perfect. Making them
+perfect (each clip is conditioned on its neighbour's actual rendered frames) is the
+core of what this skill does.
 
 You pick the flight's personality at the start — the skill implements it, it never
 re-decides it:
@@ -18,8 +17,9 @@ re-decides it:
 - **One continuous walkthrough** — a single forward flight that glides through each
   scene straight into the next, never pulling back; the seamless choice for grounded,
   photoreal art directions.
-- **Locked isometric glide** — one fixed camera angle for the whole film, Emons-style;
-  the world slides past, no rotation, no reveals. The calmest and cheapest to re-roll.
+- **Locked isometric glide** — one fixed camera angle for the whole film; the world
+  slides past beneath the same view, no rotation, no reveals. The calmest and cheapest
+  to re-roll.
 
 ## Install
 
@@ -64,17 +64,16 @@ Then just ask for a scroll-through world landing page, or invoke `/lets-scroll`
 
 ## What it does
 
-It generates the art with AI: cohesive scenes in the art direction you pick (the default
-is a soft isometric clay diorama; photoreal, papercraft, glossy-toy, neon-night and more
-are first-class alternates) rendered by GPT Image 2 — via
-Higgsfield, or the Codex CLI on a ChatGPT subscription — and the camera flights
-themselves (Seedance image-to-video via **Monid by default**, pay-per-clip; Seedance
-or Kling on Higgsfield credits as fallback — only models that can frame-lock a
-seam), scrubbed
-by scroll position — the same technique behind Apple's scroll-through product pages. The
-camera genuinely moves; scroll only drives time. It's **framework-agnostic**: you get the
-Higgsfield pipeline, the prompt templates, and a portable vanilla-JS scrub engine that
-drops into plain HTML, Next.js, Vue, or a Python-served page — nothing assumes a stack.
+Two pipelines, one page. The art pipeline renders every scene still with GPT Image 2
+(via Higgsfield, or the Codex CLI on a ChatGPT subscription) under a shared style
+preamble, so the whole world reads as one place; the default look is a soft isometric
+clay diorama, with photoreal, papercraft, glossy-toy and neon-night as first-class
+alternates. The motion pipeline renders the camera chain itself with frame-locking
+video models — Seedance 2.0 via **Monid by default** (pay-per-clip USD), Seedance or
+Kling on Higgsfield credits as fallback; any model that can't hold a seam is
+disqualified. The page is a portable vanilla-JS scrub engine (blob-loaded, always
+seekable video) that drops into plain HTML, Next.js, Vue, or a server-rendered page —
+no stack assumptions.
 
 When invoked, the skill:
 
